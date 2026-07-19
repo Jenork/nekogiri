@@ -138,10 +138,10 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1fr);
   align-items: center;
-  gap: 62px;
-  width: min(1180px, calc(100% - 32px));
+  gap: 76px;
+  width: min(1240px, calc(100% - 32px));
   min-height: min(760px, calc(100vh - 72px));
   margin: 0 auto;
   padding: 58px 0 36px;
@@ -168,8 +168,8 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(4.4rem, 10.5vw, 9.4rem);
-  line-height: 0.82;
+  font-size: clamp(4rem, 7vw, 7rem);
+  line-height: 0.86;
   font-weight: 900;
 }
 
@@ -177,7 +177,7 @@ h1 {
   margin-top: 12px;
   color: var(--salmon-deep);
   font-family: "Arial Black", Arial, system-ui, sans-serif;
-  font-size: clamp(2rem, 4.6vw, 4.4rem);
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
   font-weight: 900;
   line-height: 0.95;
 }
@@ -242,7 +242,7 @@ h1 {
   display: grid;
   place-items: center;
   min-width: 0;
-  min-height: 540px;
+  min-height: 500px;
   padding: 24px;
 }
 
@@ -262,7 +262,7 @@ h1 {
 .hero-visual img {
   position: relative;
   z-index: 2;
-  width: min(100%, 560px);
+  width: min(100%, 520px);
   aspect-ratio: 1;
   object-fit: cover;
   border: 10px solid var(--paper-soft);
