@@ -11,6 +11,8 @@ const robinhoodChain = {
 };
 
 const addChainButton = document.querySelector("#add-chain");
+const contractAddress = "0x48B4D907a23761301Aa8d26dC5DdaB29768e6ce1";
+const copyContractButtons = document.querySelectorAll("[data-copy-contract]");
 
 async function addRobinhoodChain() {
   if (!window.ethereum) {
@@ -36,6 +38,54 @@ async function addRobinhoodChain() {
 }
 
 addChainButton?.addEventListener("click", addRobinhoodChain);
+
+async function copyTextToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.setAttribute("readonly", "");
+    textArea.style.position = "fixed";
+    textArea.style.top = "-9999px";
+    textArea.style.left = "-9999px";
+    document.body.appendChild(textArea);
+    textArea.select();
+    textArea.setSelectionRange(0, text.length);
+
+    const copied = document.execCommand("copy");
+    textArea.remove();
+    return copied;
+  }
+}
+
+copyContractButtons.forEach((button) => {
+  button.addEventListener("click", async () => {
+    const label = button.querySelector("span");
+    const initialText = label?.textContent ?? "Copy";
+
+    const copied = await copyTextToClipboard(contractAddress);
+    if (!copied) {
+      const addressNode = button.closest(".contract-card")?.querySelector("code");
+
+      if (addressNode) {
+        const range = document.createRange();
+        const selection = window.getSelection();
+
+        range.selectNodeContents(addressNode);
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+    }
+
+    if (label) label.textContent = copied ? "Copied" : "Selected";
+
+    window.setTimeout(() => {
+      if (label) label.textContent = initialText;
+    }, 1400);
+  });
+});
 
 const canvas = document.querySelector("#nekogiri-game");
 const scoreNode = document.querySelector("#game-score");

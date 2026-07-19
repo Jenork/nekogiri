@@ -35,7 +35,7 @@
           </p>
           <div class="hero-actions" aria-label="Hero actions">
             <a class="button button-primary" href="#join">
-              <span>Join the launch</span>
+              <span>View contract</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h13m-5-5 5 5-5 5" />
               </svg>
@@ -51,7 +51,8 @@
           />
           <div class="chain-note">
             <span>Robinhood Chain</span>
-            <strong>Contract pending</strong>
+            <strong>Deployed</strong>
+            <code>0x48B4...6ce1</code>
           </div>
         </div>
       </section>
@@ -94,8 +95,8 @@
           <div>
             <h2 id="launch-title">Robinhood Chain launch checklist</h2>
             <p>
-              nekogiri is planned for Robinhood Chain mainnet after testnet verification.
-              Until then, do not trust any address claiming to be official.
+              nekogiri is deployed on Robinhood Chain. Always verify the official
+              address before trading.
             </p>
           </div>
           <button class="button button-primary" id="add-chain" type="button">
@@ -108,13 +109,13 @@
         <div class="steps">
           <article>
             <span>1</span>
-            <h3>Deploy testnet</h3>
-            <p>Run contract tests, deploy to Robinhood Chain testnet, verify source.</p>
+            <h3>Contract live</h3>
+            <p>$NEKOGIRI is deployed on Robinhood Chain.</p>
           </article>
           <article>
             <span>2</span>
-            <h3>Publish address</h3>
-            <p>Replace pending status only after verified mainnet deployment.</p>
+            <h3>Official address</h3>
+            <p>Use only the contract address published on this site.</p>
           </article>
           <article>
             <span>3</span>
@@ -132,11 +133,16 @@
       <section class="section status" id="join" aria-labelledby="status-title">
         <div class="status-box">
           <div>
-            <h2 id="status-title">Contract pending</h2>
+            <h2 id="status-title">$NEKOGIRI is live</h2>
             <p>
-              The official contract address will appear here after mainnet verification.
-              Any address posted before that should be treated as unconfirmed.
+              Official contract address on Robinhood Chain:
             </p>
+            <div class="contract-card" aria-label="Official contract address">
+              <code>0x48B4D907a23761301Aa8d26dC5DdaB29768e6ce1</code>
+              <button class="copy-contract" type="button" data-copy-contract>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
           <dl>
             <div>
@@ -150,6 +156,18 @@
             <div>
               <dt>Gas token</dt>
               <dd>ETH</dd>
+            </div>
+            <div>
+              <dt>Explorer</dt>
+              <dd>
+                <a
+                  href="https://robinhoodchain.blockscout.com/address/0x48B4D907a23761301Aa8d26dC5DdaB29768e6ce1"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
+              </dd>
             </div>
           </dl>
         </div>

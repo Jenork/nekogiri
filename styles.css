@@ -301,6 +301,12 @@ h1 {
   font-size: 20px;
 }
 
+.chain-note code {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+}
+
 .section {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
@@ -527,6 +533,40 @@ h3 {
   color: rgba(255, 250, 240, 0.73);
 }
 
+.contract-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 18px;
+  padding: 14px;
+  background: rgba(255, 250, 240, 0.1);
+  border: 1px solid rgba(255, 250, 240, 0.16);
+  border-radius: 8px;
+}
+
+.contract-card code {
+  min-width: 0;
+  color: var(--rice);
+  font-size: 14px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.copy-contract {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--nori);
+  background: var(--rice);
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
 .status-box dl {
   display: grid;
   gap: 10px;
@@ -557,6 +597,12 @@ h3 {
 .status-box dd {
   font-size: 20px;
   font-weight: 900;
+}
+
+.status-box dd a {
+  color: var(--rice);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .site-footer {
