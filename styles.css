@@ -63,27 +63,25 @@ a {
 
 .site-header {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  width: min(1180px, calc(100% - 32px));
-  margin: 14px auto 0;
-  padding: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 16px max(18px, calc((100vw - 1280px) / 2));
   background: rgba(255, 253, 246, 0.88);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 14px 42px rgba(70, 38, 12, 0.12);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 12px 34px rgba(70, 38, 12, 0.08);
   backdrop-filter: blur(18px);
 }
 
 .brand,
 .site-nav,
 .hero-actions,
-.hero-facts,
-.game-scorecard,
 .button {
   display: flex;
   align-items: center;
@@ -92,19 +90,21 @@ a {
 .brand {
   gap: 10px;
   padding-right: 10px;
-  font-size: 15px;
   font-weight: 900;
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  color: var(--rice);
-  background: var(--nori);
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border: 2px solid var(--nori);
   border-radius: 8px;
-  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 18px rgba(70, 38, 12, 0.12);
+}
+
+.brand-text strong {
+  font-size: 24px;
+  letter-spacing: -0.02em;
 }
 
 .site-nav {
@@ -128,11 +128,11 @@ a {
 }
 
 .nav-cta {
-  padding: 10px 17px;
+  padding: 13px 18px;
   color: var(--rice);
   background: var(--ink);
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -142,13 +142,14 @@ a {
   align-items: center;
   gap: 62px;
   width: min(1180px, calc(100% - 32px));
-  min-height: min(760px, calc(100vh - 84px));
+  min-height: min(760px, calc(100vh - 72px));
   margin: 0 auto;
-  padding: 34px 0 22px;
+  padding: 58px 0 36px;
 }
 
 .hero-copy {
   max-width: 620px;
+  min-width: 0;
 }
 
 h1,
@@ -188,24 +189,6 @@ h1 {
   font-size: clamp(1rem, 1.45vw, 1.18rem);
   font-weight: 700;
   line-height: 1.7;
-}
-
-.hero-facts {
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 24px;
-}
-
-.hero-facts span,
-.game-scorecard span {
-  padding: 8px 11px;
-  color: var(--nori);
-  background: rgba(255, 253, 246, 0.64);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
 }
 
 .hero-actions {
@@ -258,6 +241,7 @@ h1 {
   position: relative;
   display: grid;
   place-items: center;
+  min-width: 0;
   min-height: 540px;
   padding: 24px;
 }
@@ -275,23 +259,6 @@ h1 {
   transform: rotate(-2deg);
 }
 
-.rice-stamp {
-  position: absolute;
-  top: 48px;
-  left: 2px;
-  z-index: 4;
-  padding: 10px 13px;
-  color: var(--rice);
-  background: var(--salmon);
-  border: 2px solid var(--rice);
-  border-radius: 8px;
-  box-shadow: 0 13px 30px rgba(78, 43, 25, 0.16);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  transform: rotate(-8deg);
-}
-
 .hero-visual img {
   position: relative;
   z-index: 2;
@@ -303,7 +270,6 @@ h1 {
   box-shadow: 0 26px 64px rgba(70, 38, 12, 0.22);
 }
 
-.image-caption,
 .chain-note {
   position: absolute;
   z-index: 5;
@@ -316,29 +282,18 @@ h1 {
   box-shadow: 0 18px 42px rgba(70, 38, 12, 0.14);
 }
 
-.image-caption {
-  left: 4px;
-  bottom: 72px;
-  max-width: 230px;
-}
-
 .chain-note {
   right: 0;
   bottom: 42px;
   min-width: 210px;
 }
 
-.image-caption span,
 .chain-note span,
 .status-box dt {
   color: var(--muted);
   font-size: 11px;
   font-weight: 900;
   text-transform: uppercase;
-}
-
-.image-caption strong {
-  font-size: 14px;
 }
 
 .chain-note strong {
@@ -373,22 +328,40 @@ h3 {
 }
 
 .game-section {
+  width: 100%;
+  max-width: none;
   display: grid;
-  grid-template-columns: 0.42fr 0.58fr;
-  gap: 46px;
+  grid-template-columns: minmax(260px, 0.34fr) minmax(460px, 0.66fr);
+  gap: 34px;
   align-items: center;
-  padding-top: 30px;
+  margin-top: 36px;
+  padding: 64px max(18px, calc((100vw - 1280px) / 2));
+  color: var(--rice);
+  background:
+    radial-gradient(circle at 18% 92%, rgba(137, 170, 73, 0.16), transparent 14rem),
+    linear-gradient(180deg, rgba(32, 18, 9, 0.78), rgba(32, 18, 9, 0.88)),
+    linear-gradient(90deg, #7e4827 0%, #4e2b19 44%, #8b5029 100%);
+  border-top: 10px solid rgba(42, 22, 11, 0.95);
+  border-bottom: 10px solid rgba(42, 22, 11, 0.95);
+  box-shadow: inset 0 12px 32px rgba(0, 0, 0, 0.26);
 }
 
 .game-copy p {
   max-width: 440px;
   margin-top: 18px;
+  color: rgba(255, 250, 240, 0.86);
 }
 
-.game-scorecard {
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
+.game-copy {
+  padding: 34px;
+  background: rgba(22, 18, 13, 0.78);
+  border: 1px solid rgba(255, 250, 240, 0.12);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+
+.game-copy h2 {
+  color: var(--rice);
 }
 
 .game-shell {
@@ -396,7 +369,7 @@ h3 {
   background: linear-gradient(180deg, var(--wood), var(--wood-dark));
   border: 1px solid rgba(78, 43, 25, 0.34);
   border-radius: 8px;
-  box-shadow: 0 28px 78px rgba(78, 43, 25, 0.2);
+  box-shadow: 0 28px 78px rgba(0, 0, 0, 0.28);
 }
 
 .game-hud {
@@ -460,6 +433,7 @@ h3 {
 .launch {
   display: grid;
   gap: 20px;
+  padding-top: 64px;
 }
 
 .launch-panel {
@@ -495,19 +469,23 @@ h3 {
 }
 
 .steps article {
+  position: relative;
   min-height: 210px;
-  padding: 22px;
+  padding: 76px 22px 22px;
+  text-align: left;
   background: rgba(255, 253, 246, 0.68);
   border: 1px solid var(--line);
   border-radius: 8px;
 }
 
 .steps span {
+  position: absolute;
+  left: 18px;
+  top: 18px;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 28px;
+  width: 34px;
+  height: 34px;
   color: var(--rice);
   background: var(--wasabi);
   border-radius: 8px;
@@ -624,11 +602,6 @@ h3 {
     width: min(100%, 470px);
   }
 
-  .image-caption {
-    left: 18px;
-    bottom: 44px;
-  }
-
   .chain-note {
     right: 12px;
     bottom: 20px;
@@ -670,7 +643,7 @@ h3 {
   }
 
   h1 {
-    font-size: clamp(3.35rem, 18vw, 5.1rem);
+    font-size: clamp(3rem, 14vw, 4rem);
   }
 
   h2 {
@@ -678,7 +651,7 @@ h3 {
   }
 
   .hero-line {
-    font-size: clamp(1.7rem, 9.5vw, 2.7rem);
+    font-size: clamp(1.55rem, 8.5vw, 2.4rem);
   }
 
   .hero-actions,
@@ -686,12 +659,16 @@ h3 {
     width: 100%;
   }
 
+  .hero-copy,
+  .hero-visual {
+    max-width: 100%;
+  }
+
   .hero-visual {
     padding: 0;
   }
 
-  .hero-visual::before,
-  .rice-stamp {
+  .hero-visual::before {
     display: none;
   }
 
@@ -699,7 +676,6 @@ h3 {
     border-width: 6px;
   }
 
-  .image-caption,
   .chain-note {
     position: relative;
     inset: auto;
