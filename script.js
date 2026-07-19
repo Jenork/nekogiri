@@ -124,7 +124,7 @@ function updateGame(delta) {
   game.items = game.items.filter((item) => {
     const dx = item.x - game.player.x;
     const dy = item.y - game.player.y;
-    const caught = Math.hypot(dx, dy) < item.radius + 42;
+    const caught = Math.hypot(dx, dy) < item.radius + 24;
 
     if (caught) {
       setGameScore(game.score + item.points);
@@ -230,8 +230,8 @@ function drawNekogiriPlayer(x, y) {
     return;
   }
 
-  const size = 92;
-  const frame = 100;
+  const size = 46;
+  const frame = 50;
   const frameX = x - frame / 2;
   const frameY = y - frame / 2;
   const sourceSize = Math.min(nekogiriSprite.naturalWidth, nekogiriSprite.naturalHeight);
@@ -243,12 +243,12 @@ function drawNekogiriPlayer(x, y) {
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 8;
   ctx.fillStyle = "#fffdf8";
-  drawRoundedRect(ctx, frameX, frameY, frame, frame, 28);
+  drawRoundedRect(ctx, frameX, frameY, frame, frame, 14);
   ctx.fill();
   ctx.restore();
 
   ctx.save();
-  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 24);
+  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 12);
   ctx.clip();
   ctx.drawImage(
     nekogiriSprite,
@@ -266,7 +266,7 @@ function drawNekogiriPlayer(x, y) {
   ctx.save();
   ctx.strokeStyle = "rgba(21, 18, 13, 0.22)";
   ctx.lineWidth = 3;
-  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 24);
+  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 12);
   ctx.stroke();
   ctx.restore();
 }
