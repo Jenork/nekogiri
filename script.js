@@ -55,6 +55,10 @@ const game = {
   items: [],
 };
 
+const nekogiriSprite = new Image();
+nekogiriSprite.src = "./assets/nekogiri-reference.png";
+nekogiriSprite.addEventListener("load", () => drawGame());
+
 const itemTypes = [
   { type: "onigiri", points: 10, radius: 24, speed: 145 },
   { type: "ikura", points: 15, radius: 18, speed: 175 },
@@ -135,6 +139,23 @@ function updateGame(delta) {
   }
 }
 
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+  const nextX = x + width;
+  const nextY = y + height;
+
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(nextX - radius, y);
+  ctx.quadraticCurveTo(nextX, y, nextX, y + radius);
+  ctx.lineTo(nextX, nextY - radius);
+  ctx.quadraticCurveTo(nextX, nextY, nextX - radius, nextY);
+  ctx.lineTo(x + radius, nextY);
+  ctx.quadraticCurveTo(x, nextY, x, nextY - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
 function drawOnigiri(x, y, scale = 1) {
   const ctx = game.ctx;
   if (!ctx) return;
@@ -200,6 +221,56 @@ function drawOnigiri(x, y, scale = 1) {
   ctx.restore();
 }
 
+function drawNekogiriPlayer(x, y) {
+  const ctx = game.ctx;
+  if (!ctx) return;
+
+  if (!nekogiriSprite.complete || !nekogiriSprite.naturalWidth) {
+    drawOnigiri(x, y, 0.76);
+    return;
+  }
+
+  const size = 92;
+  const frame = 100;
+  const frameX = x - frame / 2;
+  const frameY = y - frame / 2;
+  const sourceSize = Math.min(nekogiriSprite.naturalWidth, nekogiriSprite.naturalHeight);
+  const sourceX = (nekogiriSprite.naturalWidth - sourceSize) / 2;
+  const sourceY = (nekogiriSprite.naturalHeight - sourceSize) / 2;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(21, 18, 13, 0.24)";
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#fffdf8";
+  drawRoundedRect(ctx, frameX, frameY, frame, frame, 28);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 24);
+  ctx.clip();
+  ctx.drawImage(
+    nekogiriSprite,
+    sourceX,
+    sourceY,
+    sourceSize,
+    sourceSize,
+    x - size / 2,
+    y - size / 2,
+    size,
+    size,
+  );
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = "rgba(21, 18, 13, 0.22)";
+  ctx.lineWidth = 3;
+  drawRoundedRect(ctx, x - size / 2, y - size / 2, size, size, 24);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawItem(item) {
   const ctx = game.ctx;
   if (!ctx) return;
@@ -261,7 +332,7 @@ function drawGame() {
     drawItem(item);
   }
 
-  drawOnigiri(game.player.x, game.player.y, 0.76);
+  drawNekogiriPlayer(game.player.x, game.player.y);
 
   if (!game.running) {
     ctx.fillStyle = "rgba(21, 18, 13, 0.62)";
